@@ -7790,7 +7790,6 @@
     "location": "香港仔",
     "time": "3:00 PM",
     "matchResult": "9-4",
-    "matchType": "11v11",
     "teamA": {
       "formation": "4-4-2",
       "players": [
@@ -7970,7 +7969,22 @@
     "teamB": {
       "formation": "4-4-2",
       "players": [
-        null,
+        {
+          "Contributor": "Fuk",
+          "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Fuk.jpeg",
+          "rating": 5.7,
+          "goal": 0,
+          "assist": 0,
+          "error": 0,
+          "ownGoal": 0,
+          "leftFoot": 0,
+          "rightFoot": 0,
+          "head": 0,
+          "other": 0,
+          "manOfTheMatch": false,
+          "assistTo": "",
+          "assistToCount": 0
+        },
         {
           "Contributor": "大嚿",
           "rating": 4.5,
@@ -7986,7 +8000,22 @@
           "assistTo": "",
           "assistToCount": 0
         },
-        null,
+        {
+          "Contributor": "Alex Cheng",
+          "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Alex Cheng.jpeg",
+          "rating": 7.5,
+          "goal": 0,
+          "assist": 1,
+          "error": 0,
+          "ownGoal": 0,
+          "leftFoot": 0,
+          "rightFoot": 0,
+          "head": 0,
+          "other": 0,
+          "manOfTheMatch": false,
+          "assistTo": "",
+          "assistToCount": 0
+        },
         {
           "Contributor": "Nick",
           "rating": 6.5,
