@@ -220,20 +220,18 @@ function ModifyDashboard({ contributors, onSave }) {
   const getRatingColor = (rating) => {
     const r = parseFloat(rating);
     if (isNaN(r)) return "#9e9e9e";
-    if (r >= 9.0) return "#2563eb";
     if (r >= 7.0) return "#16a34a";
     if (r >= 5.0) return "#ea580c";
     return "#dc2626";
   };
 
   const getRatingBgColor = (rating) => {
-    const r = parseFloat(rating);
-    if (isNaN(r)) return "#e2e8f0";
-    if (r > 9) return "#3b82f6";
-    if (r >= 7) return "#22c55e";
-    if (r >= 5) return "#eab308";
-    return "#ef4444";
-  };
+  const r = parseFloat(rating);
+  if (isNaN(r)) return "#e2e8f0";
+  if (r >= 7) return "#22c55e";
+  if (r >= 5) return "#eab308";
+  return "#ef4444";
+};
 
   const getWinLossLetter = (winLoss) => {
     const w = (winLoss || "").trim().toLowerCase();
@@ -969,48 +967,48 @@ function ModifyDashboard({ contributors, onSave }) {
               <tbody className="md-tbody">
                 {sortedMatches.map((match, idx) => (
                   <tr key={idx} className="md-row" onClick={() => setChoiceMatch({ match: match, name: contributor.name })}>
-                    <td className="md-td" data-label="Date & Location">
-                      <div className="md-date">{match.date}</div>
-                      <div className="md-location">📍 {match.location || "Unknown"}</div>
-                    </td>
-                    <td className="md-td center" data-label="Match Result">
-                      <div className={`md-result-box ${match.winLoss ? match.winLoss.toLowerCase() : ""}`}>
-                        <div className="md-score">{match.matchResult || "—"}</div>
-                        {match.winLoss && <div className={`md-outcome ${match.winLoss.toLowerCase()}`}>{match.winLoss}</div>}
-                      </div>
-                    </td>
-                    <td className="md-td center" data-label="Contributions">
-                      {match.symbol ? (
-                        <div className="md-symbols-wrapper">
-                          {splitSymbols(match.symbol).map((row, rowIdx) => (
-                            <div key={rowIdx} className="md-symbols-row">
-                              {row.map((ch, i) => (
-                                <span key={i} className="md-symbol-icon">{ch}</span>
-                              ))}
-                            </div>
-                          ))}
-                        </div>
-                      ) : (
-                        <span className="md-symbols empty">No symbols</span>
-                      )}
-                    </td>
-                    <td className="md-td center" data-label="Rating">
-                      {match.manOfTheMatch ? (
-                        <span className="md-rating-motm-wrapper">
-                          <span className="md-rating md-rating-motm" style={{ backgroundColor: getRatingBgColor(match.rating) }}>
-                            {match.rating || "—"}
-                          </span>
-                        </span>
-                      ) : (
-                        <span className="md-rating" style={{ backgroundColor: getRatingBgColor(match.rating) }}>
-                          {match.rating || "—"}
-                        </span>
-                      )}
-                    </td>
-                    <td className="md-td center" data-label="Action">
-                      <span className="md-actions-hint">Tap row →</span>
-                    </td>
-                  </tr>
+  <td className="md-td" data-label="Date & Location">
+    <div className="md-date">{match.date}</div>
+    <div className="md-location">📍 {match.location || "Unknown"}</div>
+  </td>
+  <td className="md-td center" data-label="Contributions">
+    {match.symbol ? (
+      <div className="md-symbols-wrapper">
+        {splitSymbols(match.symbol).map((row, rowIdx) => (
+          <div key={rowIdx} className="md-symbols-row">
+            {row.map((ch, i) => (
+              <span key={i} className="md-symbol-icon">{ch}</span>
+            ))}
+          </div>
+        ))}
+      </div>
+    ) : (
+      <span className="md-symbols empty">No symbols</span>
+    )}
+  </td>
+  <td className="md-td center" data-label="Rating">
+    {match.manOfTheMatch ? (
+      <span className="md-rating-motm-wrapper">
+        <span
+          className="md-rating md-rating-motm"
+          style={{ backgroundColor: "#2563eb", color: "#ffffff" }}
+        >
+          ⭐ {match.rating || "—"}
+        </span>
+      </span>
+    ) : (
+      <span
+        className="md-rating"
+        style={{ backgroundColor: getRatingBgColor(match.rating), color: "#ffffff" }}
+      >
+        {match.rating || "—"}
+      </span>
+    )}
+  </td>
+  <td className="md-td center" data-label="Action">
+    <span className="md-actions-hint">Tap row →</span>
+  </td>
+</tr>
                 ))}
               </tbody>
             </table>
@@ -1045,8 +1043,8 @@ function ModifyDashboard({ contributors, onSave }) {
                         )}
                         {goals === 0 && assists === 0 && <span className="fm-ga fm-none">—</span>}
                         <span className={`fm-rating-box ${getFmRatingClass(match.rating, isMotm)}`}>
-                          {match.rating || "—"}
-                        </span>
+  {isMotm ? `⭐ ${match.rating || "—"}` : (match.rating || "—")}
+</span>
                       </div>
                     </div>
                   </div>
@@ -1131,6 +1129,7 @@ function ModifyDashboard({ contributors, onSave }) {
                     teamA={matchReport.teamA}
                     teamB={matchReport.teamB}
                     availablePlayers={availablePlayers}
+                    location={matchReport.location}
                     matchResult={matchReport.matchResult || editedResult || ""}
                   />
                   <div style={{ marginTop: "10px" }}>

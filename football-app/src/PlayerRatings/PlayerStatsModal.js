@@ -10,7 +10,15 @@ const subAttrGroups = {
   DEF: ['Interceptions', 'Heading Accuracy', 'Def Awareness', 'Standing Tackle', 'Sliding Tackle'],
   PHY: ['Jumping', 'Stamina', 'Strength', 'Aggression'],
 };
-
+const GK_MAIN = ['DIV', 'HAN', 'KIC', 'REF', 'SPD', 'POS'];
+const gkSubAttrGroups = {
+  DIV: ['GK Diving'],
+  HAN: ['GK Handling'],
+  KIC: ['GK Kicking'],
+  REF: ['GK Reflexes'],
+  SPD: ['Acceleration', 'Sprint Speed'],
+  POS: ['GK Positioning'],
+};
 // ---- 颜色规则 ----
 const getColor = (score) => {
   const num = Number(score);
@@ -30,7 +38,7 @@ const PositionCourt = ({ positionRatings }) => {
     (v) => typeof v === 'number' && v > 0
   );
   const bestRating = ratings.length > 0 ? Math.max(...ratings) : 0;
-
+  
   const getPosClass = (rating) => {
     if (rating === 0) return 'court-pos empty';
     if (rating >= bestRating - 5) return 'court-pos highlighted';
@@ -166,8 +174,19 @@ const PlayerStatsModal = ({ selectedPlayer, onClose, profiles, onUpdate }) => {
     setIsEditing(true);
   };
 
-  const handleEditChange = (field, value) => {
-    setEditData(prev => ({ ...prev, [field]: value }));
+   const handleEditChange = (field, value) => {
+    setEditData(prev => {
+      const updated = { ...prev, [field]: value };
+      // When position changes to/from GK, clear opposite attributes
+      if (field === 'position') {
+        if (value === 'GK') {
+          ['PAC', 'SHO', 'PAS', 'DRI', 'DEF', 'PHY'].forEach(k => delete updated[k]);
+        } else {
+          GK_MAIN.forEach(k => delete updated[k]);
+        }
+      }
+      return updated;
+    });
   };
 
   const handlePosRatingChange = (pos, value) => {
@@ -257,17 +276,18 @@ const PlayerStatsModal = ({ selectedPlayer, onClose, profiles, onUpdate }) => {
           {isEditing ? (
             /* ================= EDIT MODE ================= */
             <div className="psm-edit-form">
+              {/* ✅ ADD THIS — Basic Info */}
               <div className="psm-edit-section">
                 <h3>Basic Info</h3>
                 <div className="psm-edit-grid cols-2">
                   <label>Overall: <input type="number" value={editData.overall || 0} onChange={e => handleEditChange('overall', Number(e.target.value))} /></label>
                   <label>Position: <input type="text" value={editData.position || ''} onChange={e => handleEditChange('position', e.target.value)} /></label>
-                  <label>Preferred Foot: 
+                  <label>Preferred Foot:
                     <select value={editData.preferredFoot || 'Right'} onChange={e => handleEditChange('preferredFoot', e.target.value)}>
                       <option>Right</option><option>Left</option>
                     </select>
                   </label>
-                  <label>Weak Foot: 
+                  <label>Weak Foot:
                     <select value={editData.weakFoot || 3} onChange={e => handleEditChange('weakFoot', Number(e.target.value))}>
                       {[1,2,3,4,5].map(n => <option key={n} value={n}>{n}</option>)}
                     </select>
@@ -275,17 +295,18 @@ const PlayerStatsModal = ({ selectedPlayer, onClose, profiles, onUpdate }) => {
                   <label className="psm-file-label">Profile Picture: <input type="file" accept="image/*" onChange={handlePictureUpload} /></label>
                 </div>
               </div>
-
+              {/* ✅ Main Attributes — GK vs Outfield */}
               <div className="psm-edit-section">
                 <h3>Main Attributes</h3>
                 <div className="psm-edit-grid cols-6">
-                  {['PAC', 'SHO', 'PAS', 'DRI', 'DEF', 'PHY'].map(attr => (
+                  {(editData.position === "GK" ? GK_MAIN : ['PAC', 'SHO', 'PAS', 'DRI', 'DEF', 'PHY']).map(attr => (
                     <label key={attr}>{attr}: <input type="number" value={editData[attr] || 0} onChange={e => handleEditChange(attr, Number(e.target.value))} /></label>
                   ))}
                 </div>
               </div>
 
-              {Object.entries(subAttrGroups).map(([group, attrs]) => (
+              {/* ✅ Sub Attributes — GK vs Outfield */}
+              {Object.entries(editData.position === "GK" ? gkSubAttrGroups : subAttrGroups).map(([group, attrs]) => (
                 <div className="psm-edit-section" key={group}>
                   <h3>{group} Details</h3>
                   <div className="psm-edit-grid cols-3">
@@ -295,6 +316,7 @@ const PlayerStatsModal = ({ selectedPlayer, onClose, profiles, onUpdate }) => {
                   </div>
                 </div>
               ))}
+        
 
               <div className="psm-edit-section">
                 <h3>Position Ratings</h3>
@@ -332,7 +354,7 @@ const PlayerStatsModal = ({ selectedPlayer, onClose, profiles, onUpdate }) => {
               )}
 
               <div className="psm-grid">
-                {Object.entries(subAttrGroups).map(([group, attrs]) => (
+                {Object.entries(editData?.position === "GK" || profile.position === "GK" ? gkSubAttrGroups : subAttrGroups).map(([group, attrs]) => (
                   <div key={group} className="psm-group">
                     <div className="psm-group-title">
                       <span>{group}</span>

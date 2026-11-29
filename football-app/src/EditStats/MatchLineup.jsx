@@ -260,13 +260,23 @@ function MatchLineup({
           >⚠</div>
         )}
 
-        <div
+                <div
           className="card-rating-badge"
           style={{
-            backgroundColor: getRatingColor ? getRatingColor(player.rating) : '#9e9e9e',
+            backgroundColor: isMotm
+              ? '#2563eb'
+              : (getRatingColor ? getRatingColor(player.rating) : '#9e9e9e'),
+            ...(isMotm ? {
+              top: '50%',
+              right: '-18px',
+              transform: 'translateY(-35%)',
+              border: '2px solid #fff',
+              boxShadow: '0 0 8px rgba(37,99,235,0.6)',
+            } : undefined),
             ...(mismatch ? { border: '2px solid #ef4444' } : undefined),
           }}
         >
+          {isMotm && <span style={{ fontSize: '10px', marginRight: '2px' }}>⭐</span>}
           {player.rating != null ? parseFloat(player.rating).toFixed(1) : '—'}
         </div>
 
