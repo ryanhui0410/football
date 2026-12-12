@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import { App as CapacitorApp } from "@capacitor/app";
 import { Capacitor } from "@capacitor/core";
 import MatchStatsModal from "./MatchStatsModal";
@@ -98,11 +98,24 @@ function ModifyDashboard({ contributors, onSave }) {
   const GITHUB_OWNER = "ryanhui0410";
   const GITHUB_REPO = "football";
   const IMAGES_API_URL = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/football-app/public/images`;
-
+  const ratingSectionRef = useRef(null);
   const [pictureMap, setPictureMap] = useState({});
   const [activeFilter, setActiveFilter] = useState("All");
   const [expandedGroup, setExpandedGroup] = useState(null);
+  const reportModalRef = useRef(null);
+  const [reportScrolled, setReportScrolled] = useState(false);
+  // ═══════════════ STICKY HEADER SCROLL ═══════════════
+  useEffect(() => {
+    const el = reportModalRef.current;
+    if (!el) return;
 
+    const handleScroll = () => {
+      setReportScrolled(el.scrollTop > 60);
+    };
+
+    el.addEventListener("scroll", handleScroll, { passive: true });
+    return () => el.removeEventListener("scroll", handleScroll);
+  }, [matchReport, lineupVersion]);
   // ═══════════════ BACK GESTURE (Capacitor + Browser) ═══════════════
   useEffect(() => {
     const closeTopModal = () => {
@@ -823,7 +836,7 @@ function ModifyDashboard({ contributors, onSave }) {
   }, []);
 
   // ═══════════════ PlayerPicker callback ═══════════════
-  const handlePlayerSelect = (selected) => {
+   const handlePlayerSelect = (selected) => {
     if (!selected) {
       setSlotToEdit(prev => ({ ...prev, player: null }));
       setSlotStats(null);
@@ -850,6 +863,13 @@ function ModifyDashboard({ contributors, onSave }) {
         other: parseInt(selected.other) || (stat ? (parseInt(stat["Other body parts"]) || 0) : 0),
         manOfTheMatch: selected.manOfTheMatch === true || (stat ? stat["Man of the Match"] === true : false),
       });
+
+      // ── Auto-scroll to Match Rating section ──
+      setTimeout(() => {
+        if (ratingSectionRef.current) {
+          ratingSectionRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 150);
     }
   };
 
@@ -1312,7 +1332,8 @@ function ModifyDashboard({ contributors, onSave }) {
 
                   {slotToEdit.player && slotStats && (
                     <>
-                      <div style={{ marginBottom: "10px" }}>
+                      {/* ✅ Match Rating section with ref */}
+                      <div ref={ratingSectionRef} style={{ marginBottom: "10px", scrollMarginTop: "10px" }}>
                         <label style={{ display: "block", fontWeight: 600, marginBottom: "6px", color: "#334155" }}>Match Rating (0-10.0):</label>
                         <input type="number" min="0" max="10" step="0.1"
                           value={slotStats.rating !== "" && slotStats.rating !== undefined ? slotStats.rating : ""}

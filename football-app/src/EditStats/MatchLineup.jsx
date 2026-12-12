@@ -10,7 +10,7 @@ const FORMATIONS = {
     playersCount: 11,
     labels: ["GK", "LB", "CB", "CB", "RB", "LM", "CM", "CM", "RM", "ST", "ST"],
     coords: [
-      { x: 3, y: 50 }, { x: 16, y: 15 }, { x: 16, y: 38 }, { x: 16, y: 62 }, { x: 16, y: 85 },
+      { x: 6, y: 50 }, { x: 16, y: 15 }, { x: 16, y: 38 }, { x: 16, y: 62 }, { x: 16, y: 85 },
       { x: 29.5, y: 15 }, { x: 29.5, y: 38 }, { x: 29.5, y: 62 }, { x: 29.5, y: 85 },
       { x: 43, y: 35 }, { x: 43, y: 65 }
     ]
@@ -19,7 +19,7 @@ const FORMATIONS = {
     playersCount: 11,
     labels: ["GK", "LB", "CB", "CB", "RB", "CDM", "CM", "CM", "LW", "ST", "RW"],
     coords: [
-      { x: 5, y: 50 }, { x: 16, y: 15 }, { x: 16, y: 38 }, { x: 16, y: 62 }, { x: 16, y: 85 },
+      { x: 6, y: 50 }, { x: 16, y: 15 }, { x: 16, y: 38 }, { x: 16, y: 62 }, { x: 16, y: 85 },
       { x: 26, y: 50 }, { x: 30, y: 30 }, { x: 30, y: 70 },
       { x: 40, y: 15 }, { x: 43, y: 50 }, { x: 40, y: 85 }
     ]
@@ -28,7 +28,7 @@ const FORMATIONS = {
     playersCount: 11,
     labels: ["GK", "CB", "CB", "CB", "LWB", "CM", "CM", "CM", "RWB", "ST", "ST"],
     coords: [
-      { x: 5, y: 50 }, { x: 16, y: 30 }, { x: 16, y: 50 }, { x: 16, y: 70 },
+      { x: 6, y: 50 }, { x: 16, y: 30 }, { x: 16, y: 50 }, { x: 16, y: 70 },
       { x: 26, y: 10 }, { x: 30, y: 35 }, { x: 30, y: 50 }, { x: 30, y: 65 }, { x: 26, y: 90 },
       { x: 43, y: 35 }, { x: 43, y: 65 }
     ]
@@ -37,7 +37,7 @@ const FORMATIONS = {
     playersCount: 11,
     labels: ["GK", "LB", "CB", "CB", "RB", "CDM", "CDM", "LAM", "CAM", "RAM", "ST"],
     coords: [
-      { x: 5, y: 50 }, { x: 16, y: 15 }, { x: 16, y: 38 }, { x: 16, y: 62 }, { x: 16, y: 85 },
+      { x: 6, y: 50 }, { x: 16, y: 15 }, { x: 16, y: 38 }, { x: 16, y: 62 }, { x: 16, y: 85 },
       { x: 26, y: 35 }, { x: 26, y: 65 },
       { x: 36, y: 20 }, { x: 36, y: 50 }, { x: 36, y: 80 }, { x: 43, y: 50 }
     ]
@@ -47,7 +47,7 @@ const FORMATIONS = {
     playersCount: 7,
     labels: ["GK", "LB", "CB", "RB", "LM", "RM", "ST"],
     coords: [
-      { x: 5, y: 50 },
+      { x: 6, y: 50 },
       { x: 17, y: 20 }, { x: 17, y: 50 }, { x: 17, y: 80 },
       { x: 31, y: 30 }, { x: 31, y: 70 },
       { x: 43, y: 50 }

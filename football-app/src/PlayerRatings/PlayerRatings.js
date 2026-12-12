@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from "react";
+import { App as CapacitorApp } from "@capacitor/app";
+import { Capacitor } from "@capacitor/core";
 import PlayerStatsModal from "./PlayerStatsModal";
 import "./PlayerRatings.css";
 import { readFromGitHub, uploadImageToGitHub, FILES } from "../githubAPI";
@@ -66,6 +68,44 @@ function PlayerRatings() {
     fetchData();
   }, []);
   const [pictureMap, setPictureMap] = useState({});
+    // ═══════════════ BACK GESTURE (Capacitor + Browser) ═══════════════
+  useEffect(() => {
+    const closeTopLayer = () => {
+      if (showModal) {
+        // Close player stats modal → back to player ratings page
+        setShowModal(false);
+        setSelectedPlayer(null);
+        return true;
+      }
+      return false;
+    };
+
+    // ── Android / iOS (Capacitor) ──
+    let capacitorListener;
+    if (Capacitor.isNativePlatform()) {
+      capacitorListener = CapacitorApp.addListener("backButton", ({ canGoBack }) => {
+        const closed = closeTopLayer();
+        if (!closed) {
+          if (canGoBack) {
+            window.history.back();
+          } else {
+            CapacitorApp.exitApp();
+          }
+        }
+      });
+    }
+
+    // ── Browser (npm start / web) ──
+    const handlePopState = () => {
+      closeTopLayer();
+    };
+    window.addEventListener("popstate", handlePopState);
+
+    return () => {
+      if (capacitorListener) capacitorListener.then(l => l.remove());
+      window.removeEventListener("popstate", handlePopState);
+    };
+  }, [showModal]);
     const fetchData = async () => {
     try {
       const [profilesData, statsData, imgRes] = await Promise.all([

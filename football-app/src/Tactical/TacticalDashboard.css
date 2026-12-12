@@ -761,6 +761,22 @@
     padding: 12px 8px 12px 6px !important;
     border-radius: 10px !important;
   }
+  .td-pitch-container .match-lineup-container .motm-badge {
+    font-size: 6px !important;
+    padding: 1px 2px !important;
+    letter-spacing: 0.02em !important;
+    top: -2px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    white-space: nowrap !important;
+    width: auto !important;
+    max-width: 28px !important;
+    overflow: hidden !important;
+    text-overflow: clip !important;
+    line-height: 1 !important;
+    border-radius: 2px !important;
+    font-weight: 800 !important;
+  }
 }
 
 /* =========================================================
@@ -1297,4 +1313,92 @@
   color: #94a3b8;
   font-family: 'Barlow', sans-serif;
   font-size: 13px;
+}
+/* ═══════════════════════════════════════════════
+   LARGER FIELD — less side padding, taller pitch
+   ═══════════════════════════════════════════════ */
+
+/* ── Desktop: wider field, less padding ── */
+.td-pitch-container {
+  padding: 12px !important;
+}
+
+.td-wrap {
+  padding-left: 8px !important;
+  padding-right: 8px !important;
+  max-width: 1200px !important;
+}
+
+.td-pitch-container .pitch-wrapper {
+  width: 100% !important;
+  max-width: 100% !important;
+  aspect-ratio: 1.4 / 1 !important;    /* ← was 1.6/1, now taller */
+  min-height: 560px !important;         /* ← was 500px */
+  max-height: 85vh !important;          /* ← was 75vh */
+}
+
+.td-pitch-container .pitch-wrapper.vertical {
+  aspect-ratio: 1 / 1.8 !important;     /* ← was 1/1.6, now taller */
+  min-height: 850px !important;         /* ← was 750px */
+  max-height: 95vh !important;          /* ← was 85vh */
+}
+
+/* ── Match lineup container: less padding ── */
+.td-pitch-container .match-lineup-container {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* ═══════════════════════════════════════════════
+   MOBILE (≤ 768px): bigger field, edge-to-edge
+   ═══════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .td-wrap {
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+  }
+
+  .td-pitch-container {
+    padding: 0 !important;
+  }
+
+  .td-pitch-container .pitch-wrapper,
+  .td-pitch-container .pitch-wrapper.horizontal {
+    width: 100% !important;             /* ← was 92%, now full width */
+    max-width: 100% !important;
+    min-height: 520px !important;       /* ← was 430px, taller */
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
+
+  .td-pitch-container .pitch-wrapper.vertical {
+    min-height: 700px !important;
+    max-height: 95vh !important;
+  }
+
+  .td-pitch-container .match-lineup-container {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   ANDROID LANDSCAPE: wider field
+   ═══════════════════════════════════════════════ */
+@media (orientation: landscape) and (max-width: 1024px) {
+  .td-wrap {
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+  }
+
+  .td-pitch-container .pitch-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    aspect-ratio: 1.9 / 1 !important;   /* ← was 2.1/1, taller */
+    min-height: 280px !important;        /* ← was 240px */
+  }
 }

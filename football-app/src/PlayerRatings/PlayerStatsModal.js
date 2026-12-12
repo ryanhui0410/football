@@ -1,4 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { App as CapacitorApp } from "@capacitor/app";
+import { Capacitor } from "@capacitor/core";
 import "./PlayerStatsModal.css";
 import { readFromGitHub, writeToGitHub, uploadImageToGitHub, FILES } from "../githubAPI";
 // ---- 子属性分组 ----
@@ -160,7 +162,35 @@ const PlayerStatsModal = ({ selectedPlayer, onClose, profiles, onUpdate }) => {
   const [editData, setEditData] = useState(null);
   const [newPos, setNewPos] = useState('');
   const [newPosRating, setNewPosRating] = useState('');
+  // ═══════════════ BACK GESTURE — edit mode ═══════════════
+  useEffect(() => {
+    const closeEditLayer = () => {
+      if (isEditing) {
+        setIsEditing(false);
+        return true;
+      }
+      return false;
+    };
 
+    // ── Android / iOS (Capacitor) ──
+    let capacitorListener;
+    if (Capacitor.isNativePlatform()) {
+      capacitorListener = CapacitorApp.addListener("backButton", () => {
+        closeEditLayer();
+      });
+    }
+
+    // ── Browser ──
+    const handlePopState = () => {
+      closeEditLayer();
+    };
+    window.addEventListener("popstate", handlePopState);
+
+    return () => {
+      if (capacitorListener) capacitorListener.then(l => l.remove());
+      window.removeEventListener("popstate", handlePopState);
+    };
+  }, [isEditing]);
   if (!selectedPlayer) return null;
 
   const profile = profiles.find((p) => p.Contributor === selectedPlayer) || { Contributor: selectedPlayer };

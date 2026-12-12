@@ -80,7 +80,7 @@ export function getPlayerContributionBoost(playerName, matchStatsData = []) {
 }
 
 const CHUN_TEAM_A_PENALTY = -1.5; // slightly lowers Team A effective rating when Chun is on Team A
-
+const WOODY_TEAM_A_PENALTY = -1.5; // Woody penalty (same as Chun)
 export function getKeyPlayerFormAdjustments(teamA, teamB, matchStatsData = []) {
   const ryanBoost = getPlayerContributionBoost("Ryan", matchStatsData);
   const darrenBoost = getPlayerContributionBoost("Darren", matchStatsData);
@@ -90,6 +90,7 @@ export function getKeyPlayerFormAdjustments(teamA, teamB, matchStatsData = []) {
   const darrenOnA = isPlayerOnTeam(teamA, "Darren");
   const darrenOnB = isPlayerOnTeam(teamB, "Darren");
   const chunOnA = isPlayerOnTeam(teamA, "Chun");
+  const woodyOnA = isPlayerOnTeam(teamA, "Woody"); // ← NEW
 
   let boostA = 0;
   let boostB = 0;
@@ -104,13 +105,15 @@ export function getKeyPlayerFormAdjustments(teamA, teamB, matchStatsData = []) {
     (ryanOnA || ryanOnB ? ryanBoost : 0) + (darrenOnA || darrenOnB ? darrenBoost : 0);
   const teamATilt = combinedForm * 0.25;
   const chunAdjustment = chunOnA ? CHUN_TEAM_A_PENALTY : 0;
+  const woodyAdjustment = woodyOnA ? WOODY_TEAM_A_PENALTY : 0; // ← NEW
 
   return {
-    boostA: boostA + teamATilt + chunAdjustment,
+    boostA: boostA + teamATilt + chunAdjustment + woodyAdjustment, // ← ADD woodyAdjustment
     boostB,
     ryanBoost,
     darrenBoost,
     chunOnA,
+    woodyOnA, // ← NEW
     splitTeams: (ryanOnA && darrenOnB) || (ryanOnB && darrenOnA),
   };
 }
@@ -195,7 +198,7 @@ export function getTeamAvgRating(teamObj, availablePlayers = [], formationLabels
 
 // ── Home & away venues that adjust Team A's effective rating ──
 const HOME_VENUES = ["跑馬地", "傑志"];
-const AWAY_VENUES = ["櫻桃街", "顯田", "九龍仔", "曾大屋"];
+const AWAY_VENUES = ["櫻桃街", "顯田", "九龍仔", "曾大屋", "廣福球場"];
 // ── Individual home (+) and away (-) rating adjustments per location ──
 const VENUE_BOOSTS = {
   // Home venues (positive = higher Team A win %)
@@ -214,6 +217,7 @@ const VENUE_BOOSTS = {
   "馬鞍山游樂場": -1.5,
   "沙田運動場": -1.7,
   "夏鼎基": -1.4,
+  "廣福球場": -1.5
 };
 
 function getVenueBoost(location) {
