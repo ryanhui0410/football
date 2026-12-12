@@ -8494,7 +8494,6 @@
     "location": "廣福球場",
     "time": "11:30 AM",
     "matchResult": "7-4",
-    "matchType": "7v7",
     "teamA": {
       "formation": "3-2-1",
       "players": [
@@ -8607,7 +8606,7 @@
       "subs": [
         {
           "Contributor": "QC",
-          "rating": 6.7,
+          "rating": 5.9,
           "goal": 0,
           "assist": 0,
           "leftFoot": 0,
@@ -8615,10 +8614,14 @@
           "head": 0,
           "other": 0,
           "ownGoal": 0,
-          "error": 0,
+          "error": 1,
           "manOfTheMatch": false,
           "assistTo": "",
-          "assistToCount": 0
+          "assistToCount": 0,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0,
+          "picture": ""
         },
         null,
         null,
