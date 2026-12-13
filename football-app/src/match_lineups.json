@@ -8781,7 +8781,8 @@
     "date": "12/20/2026",
     "location": "傑志",
     "time": "10:30 AM",
-    "matchResult": "5-4",
+    "matchResult": "9-4",
+    "matchType": "11v11",
     "teamA": {
       "formation": "4-4-2",
       "players": [
