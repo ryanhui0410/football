@@ -1,13 +1,20 @@
 import React from "react";
 
 export function ScorelineInput({ value, onChange }) {
-  const parts = (value || "").split("-");
+  const normalized = value === "-" || value === "—" ? "" : value || "";
+  const parts = normalized.split("-");
   const us = parts[0] ?? "";
   const them = parts[1] ?? "";
 
   const setSide = (side, raw) => {
     const clean = raw.replace(/\D/g, "");
-    onChange(`${side === "us" ? clean : us}-${side === "them" ? clean : them}`);
+    const nextUs = side === "us" ? clean : us;
+    const nextThem = side === "them" ? clean : them;
+    if (nextUs === "" && nextThem === "") {
+      onChange("");
+    } else {
+      onChange(`${nextUs}-${nextThem}`);
+    }
   };
 
   const bump = (side, dir) => {

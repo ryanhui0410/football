@@ -188,7 +188,61 @@ app.post("/backfill-picture-paths", async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
+const PREDICTED_LINEUPS_PATH = path.join(__dirname, "src", "predicted_lineups.json");
 
+function readPredictedLineups() {
+  if (!fs.existsSync(PREDICTED_LINEUPS_PATH)) return [];
+  const content = fs.readFileSync(PREDICTED_LINEUPS_PATH, "utf8");
+  return content.trim() ? JSON.parse(content) : [];
+}
+
+function writePredictedLineups(data) {
+  const dir = path.dirname(PREDICTED_LINEUPS_PATH);
+  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(PREDICTED_LINEUPS_PATH, JSON.stringify(data, null, 2));
+}
+
+app.get("/predicted-lineups", (req, res) => {
+  res.json(readPredictedLineups());
+});
+
+app.post("/predicted-lineups", async (req, res) => {
+  try {
+    const lineup = req.body;
+    if (!lineup?.date) return res.status(400).json({ error: "Missing date" });
+
+    const data = readPredictedLineups();
+    const normDate = (lineup.date || "").trim();
+    const normLoc = (lineup.location || "").trim();
+    const normTime = (lineup.time || "").trim();
+
+    const index = data.findIndex(
+      (l) =>
+        (l.date || "").trim() === normDate &&
+        (l.location || "").trim() === normLoc &&
+        (l.time || "").trim() === normTime
+    );
+
+    const record = { ...lineup, date: normDate, location: normLoc, time: normTime };
+    if (index === -1) data.push(record);
+    else data[index] = record;
+
+    writePredictedLineups(data);
+    const syncResult = await syncFileToGitHub(
+      PREDICTED_LINEUPS_PATH,
+      "football-app/src/predicted_lineups.json",
+      `Update predicted lineup for ${normDate}`
+    );
+
+    if (syncResult.success) {
+      res.json({ message: "✅ Predicted lineup saved & synced", index });
+    } else {
+      res.status(500).json({ error: "Saved locally but GitHub sync FAILED", githubError: syncResult.error });
+    }
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
 app.post("/upload-player-picture", async (req, res) => {
   try {
     const { name, image } = req.body;
@@ -737,22 +791,30 @@ app.post("/match-lineups", async (req, res) => {
       (l.time || "").trim() === normTime
     );
 
-    const normalizedLineup = {
-      date: normDate,
-      location: normLoc,
-      time: normTime,
-      matchResult: (lineup.matchResult ?? "").trim(),
-      teamA: {
-        formation: lineup.teamA?.formation || "4-4-2",
-        players: lineup.teamA?.players || Array(11).fill(null),
-        subs: lineup.teamA?.subs || Array(4).fill(null)
-      },
-      teamB: {
-        formation: lineup.teamB?.formation || "4-4-2",
-        players: lineup.teamB?.players || Array(11).fill(null),
-        subs: lineup.teamB?.subs || Array(4).fill(null)
-      }
-    };
+    const count = lineup.matchType === "7v7" ? 7 : 11;
+const normalizedLineup = {
+  date: normDate,
+  location: normLoc,
+  time: normTime,
+  matchResult: (lineup.matchResult ?? "").trim(),
+  matchType: lineup.matchType || "11v11",
+  oneLessTeam:
+    lineup.oneLessTeam === "A" || lineup.oneLessTeam === "B"
+      ? lineup.oneLessTeam
+      : "",
+  teamA: {
+    formation:
+      lineup.teamA?.formation || (lineup.matchType === "7v7" ? "3-2-1" : "4-4-2"),
+    players: lineup.teamA?.players || Array(count).fill(null),
+    subs: lineup.teamA?.subs || Array(4).fill(null),
+  },
+  teamB: {
+    formation:
+      lineup.teamB?.formation || (lineup.matchType === "7v7" ? "3-2-1" : "4-4-2"),
+    players: lineup.teamB?.players || Array(count).fill(null),
+    subs: lineup.teamB?.subs || Array(4).fill(null),
+  },
+};
 
     if (index === -1) {
       data.push(normalizedLineup);
@@ -975,7 +1037,7 @@ async function startupSync() {
     // Pull shared files
     await pullLatestFromGitHub("football-app/src/player_attributes.json", ATTR_PATH);
     await pullLatestFromGitHub("football-app/src/contributor_profiles.json", PROFILES_PATH);
-
+    await pullLatestFromGitHub("football-app/src/predicted_lineups.json", PREDICTED_LINEUPS_PATH);
     // Pull all known season files
     const seasonKeys = getAllSeasonKeys();
     for (const key of seasonKeys) {
@@ -989,6 +1051,3 @@ async function startupSync() {
     console.error("❌ Startup sync error (server still running):", err.message);
   }
 }
-
-// Start the server with sync
-startupSync();

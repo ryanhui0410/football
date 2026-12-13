@@ -13,11 +13,12 @@ import {
   buildAllContributors,
   buildResolvedMatch,
   buildStatRecordsForSave,
+  clonePredictedToActualLineup,
   findLineupMatch,
+  getMatchResultFromStats,
   getPartner,
-  getPlayerMatchStats,
-  getTeamRoster,
   normalizeDate,
+  normalizeMatchResult,
   normalizeName,
   sanitizeTeamForSave,
 } from "./modifyHelpers";
@@ -52,6 +53,9 @@ function ModifyDashboard({ contributors, onSave }) {
   const [activeFilter, setActiveFilter] = useState("All");
   const [expandedGroup, setExpandedGroup] = useState(null);
   const [layout, setLayout] = useState(getLayoutType());
+  const [allPredictedLineups, setAllPredictedLineups] = useState([]);
+  const [predictedReport, setPredictedReport] = useState(null);
+  const [lineupViewMode, setLineupViewMode] = useState("actual");
 
   // ═══════════════ BACK GESTURE (Capacitor + Browser) ═══════════════
   useEffect(() => {
@@ -59,8 +63,9 @@ function ModifyDashboard({ contributors, onSave }) {
       if (slotToEdit) {
         setSlotToEdit(null);
         setSlotStats(null);
-      } else if (matchReport) {
+      } else if (matchReport || predictedReport) {
         setMatchReport(null);
+        setPredictedReport(null);
         setIsEditingReport(false);
         setEditedLineup(null);
       } else if (statsModalOpen) {
@@ -96,19 +101,21 @@ function ModifyDashboard({ contributors, onSave }) {
       if (capacitorListener) capacitorListener.then((l) => l.remove());
       window.removeEventListener("popstate", handlePopState);
     };
-  }, [slotToEdit, matchReport, statsModalOpen, choiceMatch]);
+  }, [slotToEdit, matchReport, predictedReport, statsModalOpen, choiceMatch]);
 
   // ═══════════════ LOAD DATA ═══════════════
   useEffect(() => {
     const loadData = async () => {
       try {
-        const [lineups, stats, players, imageFiles] = await Promise.all([
+        const [lineups, predictedLineups, stats, players, imageFiles] = await Promise.all([
           readFromGitHub(FILES.lineups),
+          readFromGitHub(FILES.predictedLineups).catch(() => []),
           readFromGitHub(FILES.stats),
           readFromGitHub(FILES.playerAttributes),
           fetch(`${IMAGES_API_URL}?t=${Date.now()}`).then((r) => (r.ok ? r.json() : [])),
         ]);
         setAllLineups(Array.isArray(lineups) ? lineups : []);
+        setAllPredictedLineups(Array.isArray(predictedLineups) ? predictedLineups : []);
         setMatchStatsData(Array.isArray(stats) ? stats : []);
         setAvailablePlayers(Array.isArray(players) ? players : []);
 
@@ -141,8 +148,14 @@ function ModifyDashboard({ contributors, onSave }) {
 
   // ═══════════════ DERIVED LISTS & FILTERS ═══════════════
   const allContributors = useMemo(
-    () => buildAllContributors({ contributors, allLineups, matchStatsData }),
-    [contributors, allLineups, matchStatsData]
+    () =>
+      buildAllContributors({
+        contributors,
+        allLineups,
+        allPredictedLineups,
+        matchStatsData,
+      }),
+    [contributors, allLineups, allPredictedLineups, matchStatsData]
   );
 
   const filterGroups = useMemo(() => {
@@ -202,66 +215,84 @@ function ModifyDashboard({ contributors, onSave }) {
   };
 
   const fetchAndOpenReport = (isEditMode = false) => {
-    const found = findLineupMatch(allLineups, choiceMatch.match);
-    if (!found) {
+    const actualFound = findLineupMatch(allLineups, choiceMatch.match);
+    const predictedFound = findLineupMatch(allPredictedLineups, choiceMatch.match);
+
+    if (!actualFound && !predictedFound) {
       alert("No tactical report found.");
       return;
     }
 
-    setMatchReport(found);
-    setEditedLineup(JSON.parse(JSON.stringify(found)));
-    setIsEditingReport(isEditMode);
+    setMatchReport(actualFound);
+    setPredictedReport(predictedFound);
     setReportPerspective(choiceMatch.name);
-    setLineupVersion((v) => v + 1);
     setChoiceMatch(null);
 
-    let seededResult = "";
-    const teamsSeed = [found.teamA, found.teamB].filter(Boolean);
-    outerSeed: for (const team of teamsSeed) {
-      for (const p of getTeamRoster(team)) {
-        if (!p?.Contributor) continue;
-        const s = getPlayerMatchStats(
-          matchStatsData,
-          p.Contributor,
-          found.date,
-          found.location,
-          found.time
-        );
-        if (s && s["Match result"]) {
-          seededResult = s["Match result"];
-          break outerSeed;
-        }
-      }
-    }
+    const seededResult = actualFound
+      ? getMatchResultFromStats(actualFound, matchStatsData)
+      : "";
     setEditedResult(seededResult);
+
+    if (actualFound) {
+      setLineupViewMode("actual");
+      setEditedLineup(JSON.parse(JSON.stringify(actualFound)));
+      setIsEditingReport(isEditMode);
+    } else if (isEditMode) {
+      setLineupViewMode("actual");
+      setEditedLineup(clonePredictedToActualLineup(predictedFound, null));
+      setIsEditingReport(true);
+    } else {
+      setLineupViewMode("predicted");
+      setEditedLineup(null);
+      setIsEditingReport(false);
+    }
+
+    setLineupVersion((v) => v + 1);
+  };
+
+  const handleCopyPredictedToActual = () => {
+    if (!predictedReport) return;
+    const copied = clonePredictedToActualLineup(predictedReport, matchReport);
+    setEditedLineup(copied);
+    setEditedResult(
+      matchReport ? getMatchResultFromStats(matchReport, matchStatsData) : editedResult || ""
+    );
+    setLineupViewMode("actual");
+    setIsEditingReport(true);
+    setLineupVersion((v) => v + 1);
   };
 
   const handleSaveReportLineup = async () => {
     if (!editedLineup) return;
 
+    const cleanResult = normalizeMatchResult(editedResult);
     const payload = {
-      date: editedLineup.date,
-      location: editedLineup.location,
-      time: editedLineup.time,
-      matchResult: editedResult ?? "",
-      teamA: sanitizeTeamForSave(editedLineup.teamA),
-      teamB: sanitizeTeamForSave(editedLineup.teamB),
-    };
+  date: editedLineup.date,
+  location: editedLineup.location,
+  time: editedLineup.time,
+  matchResult: cleanResult,
+  matchType: editedLineup.matchType || "11v11",
+  oneLessTeam:
+    editedLineup.oneLessTeam === "A" || editedLineup.oneLessTeam === "B"
+      ? editedLineup.oneLessTeam
+      : "",
+  teamA: sanitizeTeamForSave(editedLineup.teamA),
+  teamB: sanitizeTeamForSave(editedLineup.teamB),
+};
 
     try {
       const lineups = await readFromGitHub(FILES.lineups);
       const arr = Array.isArray(lineups) ? lineups : [];
       const idx = arr.findIndex(
         (l) =>
-          l.date === payload.date &&
-          l.location === payload.location &&
-          l.time === payload.time
+          normalizeDate(l.date) === normalizeDate(payload.date) &&
+          (l.location || "").trim().toLowerCase() ===
+            (payload.location || "").trim().toLowerCase() &&
+          (l.time || "").trim().toLowerCase() === (payload.time || "").trim().toLowerCase()
       );
-      if (idx === -1) {
-        arr.push(payload);
-      } else {
-        arr[idx] = payload;
-      }
+      if (idx === -1) arr.push(payload);
+      else arr[idx] = payload;
+
       await writeToGitHub(FILES.lineups, arr, `Update lineup for ${payload.date}`);
 
       const statRecords = buildStatRecordsForSave(payload);
@@ -271,10 +302,11 @@ function ModifyDashboard({ contributors, onSave }) {
         (d) =>
           !statRecords.some(
             (f) =>
-              (d.Date || "").trim() === (f.Date || "").trim() &&
+              normalizeDate(d.Date) === normalizeDate(f.Date) &&
               normalizeName(d.Contributor) === normalizeName(f.Contributor) &&
-              (d.Location || "").trim() === (f.Location || "").trim() &&
-              (d.Time || "").trim() === (f.Time || "").trim()
+              (d.Location || "").trim().toLowerCase() ===
+                (f.Location || "").trim().toLowerCase() &&
+              (d.Time || "").trim().toLowerCase() === (f.Time || "").trim().toLowerCase()
           )
       );
       remaining.push(...statRecords);
@@ -282,18 +314,20 @@ function ModifyDashboard({ contributors, onSave }) {
 
       alert("✅ Match Report saved and stats synced!");
 
-      const updatedReport = JSON.parse(
-        JSON.stringify({ ...editedLineup, teamA: payload.teamA, teamB: payload.teamB })
-      );
-      setIsEditingReport(true);
+      const updatedReport = JSON.parse(JSON.stringify(payload));
+      setIsEditingReport(false);
+      setEditedResult(cleanResult);
       setMatchReport(updatedReport);
+      setEditedLineup(updatedReport);
+      setMatchStatsData(remaining);
       setLineupVersion((v) => v + 1);
       setAllLineups((prev) => {
         const i = prev.findIndex(
           (l) =>
             normalizeDate(l.date) === normalizeDate(payload.date) &&
-            (l.location || "").trim() === (payload.location || "").trim() &&
-            (l.time || "").trim() === (payload.time || "").trim()
+            (l.location || "").trim().toLowerCase() ===
+              (payload.location || "").trim().toLowerCase() &&
+            (l.time || "").trim().toLowerCase() === (payload.time || "").trim().toLowerCase()
         );
         if (i === -1) return [...prev, updatedReport];
         const next = [...prev];
@@ -305,7 +339,83 @@ function ModifyDashboard({ contributors, onSave }) {
       alert(`❌ Failed to save: ${err.message}`);
     }
   };
+  const handleSaveOneLessTeam = async (team) => {
+  if (!matchReport) return;
+  const cleanTeam = team === "A" || team === "B" ? team : "";
+  const updated = { ...matchReport, oneLessTeam: cleanTeam };
 
+  setMatchReport(updated);
+  setAllLineups((prev) => {
+    const i = prev.findIndex(
+      (l) =>
+        normalizeDate(l.date) === normalizeDate(matchReport.date) &&
+        (l.location || "").trim().toLowerCase() ===
+          (matchReport.location || "").trim().toLowerCase() &&
+        (l.time || "").trim().toLowerCase() ===
+          (matchReport.time || "").trim().toLowerCase()
+    );
+    if (i === -1) return prev;
+    const next = [...prev];
+    next[i] = updated;
+    return next;
+  });
+
+  try {
+    const lineups = await readFromGitHub(FILES.lineups);
+    const arr = Array.isArray(lineups) ? lineups : [];
+    const idx = arr.findIndex(
+      (l) =>
+        normalizeDate(l.date) === normalizeDate(matchReport.date) &&
+        (l.location || "").trim().toLowerCase() ===
+          (matchReport.location || "").trim().toLowerCase() &&
+        (l.time || "").trim().toLowerCase() ===
+          (matchReport.time || "").trim().toLowerCase()
+    );
+    if (idx !== -1) {
+      arr[idx] = { ...arr[idx], oneLessTeam: cleanTeam };
+      await writeToGitHub(
+        FILES.lineups,
+        arr,
+        `Update 1-player-less (${cleanTeam || "none"}) for ${matchReport.date}`
+      );
+    }
+  } catch (err) {
+    console.error("Failed to save 1-player-less:", err);
+    alert(`❌ Failed to save 1-player-less: ${err.message}`);
+  }
+};
+  const handleRemoveSlotPlayer = () => {
+  if (!slotToEdit) return;
+  const { team, idx } = slotToEdit;
+  const teamKey = team === "A" ? "teamA" : "teamB";
+
+  setEditedLineup((prev) => {
+    if (!prev) return prev;
+    const newLineup = JSON.parse(JSON.stringify(prev));
+    if (typeof idx === "string" && idx.startsWith("sub")) {
+      const subIdx = parseInt(idx.replace("sub", ""), 10);
+      if (!Array.isArray(newLineup[teamKey].subs) || newLineup[teamKey].subs.length < 4) {
+        const old = Array.isArray(newLineup[teamKey].subs) ? newLineup[teamKey].subs : [];
+        newLineup[teamKey].subs = [
+          ...old,
+          ...Array(Math.max(0, 4 - old.length)).fill(null),
+        ].slice(0, 4);
+      }
+      newLineup[teamKey].subs[subIdx] = null;
+    } else {
+      const count = newLineup[teamKey]?.formation === "3-2-1" ? 7 : 11;
+      if (!Array.isArray(newLineup[teamKey].players)) {
+        newLineup[teamKey].players = Array(count).fill(null);
+      }
+      newLineup[teamKey].players[idx] = null;
+    }
+    return newLineup;
+  });
+
+  setLineupVersion((v) => v + 1);
+  setSlotToEdit(null);
+  setSlotStats(null);
+};
   const handleSaveSlotToPitch = async () => {
     const bodyTotal =
       (slotStats?.leftFoot || 0) +
@@ -438,7 +548,7 @@ function ModifyDashboard({ contributors, onSave }) {
         onClose={() => setStatsModalOpen(false)}
       />
 
-      {!matchReport && (
+      {!(matchReport || predictedReport) && (
         <MatchChoiceModal
           choiceMatch={choiceMatch}
           onClose={() => setChoiceMatch(null)}
@@ -453,6 +563,9 @@ function ModifyDashboard({ contributors, onSave }) {
 
       <MatchReportModal
         matchReport={matchReport}
+        predictedReport={predictedReport}
+        lineupViewMode={lineupViewMode}
+        setLineupViewMode={setLineupViewMode}
         isEditingReport={isEditingReport}
         editedLineup={editedLineup}
         setEditedLineup={setEditedLineup}
@@ -468,10 +581,29 @@ function ModifyDashboard({ contributors, onSave }) {
         setSlotToEdit={setSlotToEdit}
         slotStats={slotStats}
         setSlotStats={setSlotStats}
-        onClose={() => setMatchReport(null)}
+        onClose={() => {
+          setMatchReport(null);
+          setPredictedReport(null);
+          setIsEditingReport(false);
+          setEditedLineup(null);
+        }}
+        onStartEditActual={() => {
+          if (!matchReport) return;
+          setEditedLineup(JSON.parse(JSON.stringify(matchReport)));
+          setEditedResult(getMatchResultFromStats(matchReport, matchStatsData));
+          setLineupViewMode("actual");
+          setIsEditingReport(true);
+          setLineupVersion((v) => v + 1);
+        }}
+        onSaveOneLessTeam={handleSaveOneLessTeam}
+  onRemovePlayer={handleRemoveSlotPlayer}
+        onCopyPredictedToActual={handleCopyPredictedToActual}
         onCancelEdit={() => {
           setIsEditingReport(false);
           setEditedLineup(null);
+          if (!matchReport && predictedReport) {
+            setLineupViewMode("predicted");
+          }
           setLineupVersion((v) => v + 1);
         }}
         onSaveLineup={handleSaveReportLineup}

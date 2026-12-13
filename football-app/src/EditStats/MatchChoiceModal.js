@@ -9,7 +9,11 @@ function MatchChoiceModal({ choiceMatch, onClose, onViewStats, onViewReport, onE
         <button className="choice-close" onClick={onClose}>
           ✕
         </button>
-        <h3>Match on {choiceMatch.match.date}</h3>
+        <h3>
+  {choiceMatch.match.isPredictedOnly
+    ? `Predicted Match on ${choiceMatch.match.date}`
+    : `Match on ${choiceMatch.match.date}`}
+</h3>
         <p className="choice-subtitle">
           What would you like to view for <strong>{choiceMatch.name}</strong>?
         </p>

@@ -96,14 +96,24 @@ export function getTeamRoster(team) {
 }
 
 export function findLineupMatch(allLineups, match) {
+  if (!Array.isArray(allLineups) || !match) return null;
   const normDate = normalizeDate(match.date);
+  const normLoc = (match.location || "").trim().toLowerCase();
+  const normTime = (match.time || "").trim().toLowerCase();
+
   return (
     allLineups.find(
       (l) =>
         normalizeDate(l.date) === normDate &&
-        (l.location || "").trim() === (match.location || "").trim() &&
-        (l.time || "").trim() === (match.time || "").trim()
-    ) || null
+        (l.location || "").trim().toLowerCase() === normLoc &&
+        (l.time || "").trim().toLowerCase() === normTime
+    ) ||
+    allLineups.find(
+      (l) =>
+        normalizeDate(l.date) === normDate &&
+        (l.location || "").trim().toLowerCase() === normLoc
+    ) ||
+    null
   );
 }
 
@@ -134,7 +144,34 @@ export function findLineupPlayerTeam(lineup, contributorName) {
   }
   return null;
 }
+export function normalizeMatchResult(val) {
+  const s = (val || "").trim();
+  if (!s || s === "-" || s === "—") return "";
+  return s;
+}
+export function getMatchResultFromStats(lineup, matchStatsData) {
+  if (!lineup) return "";
+  const direct = normalizeMatchResult(lineup.matchResult);
+  if (direct) return direct;
 
+  const allPlayers = [
+    ...getTeamRoster(lineup.teamA),
+    ...getTeamRoster(lineup.teamB),
+  ].filter((p) => p != null);
+
+  for (const p of allPlayers) {
+    const stat = getPlayerMatchStats(
+      matchStatsData,
+      p.Contributor,
+      lineup.date,
+      lineup.location,
+      lineup.time
+    );
+    const res = normalizeMatchResult(stat?.["Match result"]);
+    if (res) return res;
+  }
+  return "";
+}
 export function getPlayerMatchStats(matchStatsData, playerName, matchDate, matchLocation, matchTime) {
   if (!playerName || !matchStatsData.length) return null;
   const normDate = normalizeDate(matchDate);
@@ -225,9 +262,14 @@ export function buildResolvedMatch({ match, contributorName, allLineups, matchSt
   };
 }
 
-export function buildAllContributors({ contributors, allLineups, matchStatsData }) {
+export function buildAllContributors({
+  contributors,
+  allLineups,
+  allPredictedLineups = [],
+  matchStatsData,
+}) {
   const byName = new Map();
-  const lineupMatchKeys = new Set();
+  const actualMatchKeys = new Set();
 
   const ensureEntry = (name) => {
     const key = normalizeName(name);
@@ -240,30 +282,12 @@ export function buildAllContributors({ contributors, allLineups, matchStatsData 
   const matchKey = (date, location) =>
     `${normalizeDate(date)}|${(location || "").trim().toLowerCase()}`;
 
+  // 1. Actual lineups take priority
   allLineups.forEach((lineup) => {
     const lKey = matchKey(lineup.date, lineup.location);
-    lineupMatchKeys.add(lKey);
+    actualMatchKeys.add(lKey);
 
-    let matchResult = lineup.matchResult || "";
-    if (!matchResult) {
-      const teams = [lineup.teamA, lineup.teamB].filter(Boolean);
-      outer: for (const team of teams) {
-        for (const p of getTeamRoster(team)) {
-          if (!p?.Contributor) continue;
-          const anyStat = getPlayerMatchStats(
-            matchStatsData,
-            p.Contributor,
-            lineup.date,
-            lineup.location,
-            lineup.time
-          );
-          if (anyStat && anyStat["Match result"]) {
-            matchResult = anyStat["Match result"];
-            break outer;
-          }
-        }
-      }
-    }
+    const matchResult = getMatchResultFromStats(lineup, matchStatsData);
 
     const teams = [lineup.teamA, lineup.teamB].filter(Boolean);
     teams.forEach((team, teamIdx) => {
@@ -305,7 +329,10 @@ export function buildAllContributors({ contributors, allLineups, matchStatsData 
           winLoss = stat["Win/Loss?"] || "";
         }
 
-        entry.matches.push({
+        const existingIdx = entry.matches.findIndex(
+          (existing) => matchKey(existing.date, existing.location) === lKey
+        );
+        const record = {
           date: lineup.date,
           location: lineup.location,
           time: lineup.time,
@@ -317,24 +344,63 @@ export function buildAllContributors({ contributors, allLineups, matchStatsData 
           symbol: "⚽".repeat(goal) + "👟".repeat(assist),
           manOfTheMatch,
           isLineupOnly: true,
-        });
+          isPredictedOnly: false,
+        };
+        if (existingIdx === -1) entry.matches.push(record);
+        else entry.matches[existingIdx] = record;
       });
     });
   });
 
+  // 2. Stats-only matches (no actual lineup)
   contributors.forEach((contributor) => {
     const entry = ensureEntry(contributor.name);
 
     contributor.matches.forEach((m) => {
       const mKey = matchKey(m.date, m.location);
-      if (lineupMatchKeys.has(mKey)) return;
+      if (actualMatchKeys.has(mKey)) return;
 
       const alreadyHas = entry.matches.some(
         (existing) => matchKey(existing.date, existing.location) === mKey
       );
       if (alreadyHas) return;
 
-      entry.matches.push({ ...m });
+      entry.matches.push({
+        ...m,
+        matchResult: normalizeMatchResult(m.matchResult),
+        isPredictedOnly: false,
+      });
+    });
+  });
+
+  // 3. Predicted-only matches (only added when neither actual lineup nor stats exist)
+  allPredictedLineups.forEach((pred) => {
+    const pKey = matchKey(pred.date, pred.location);
+    if (actualMatchKeys.has(pKey)) return;
+
+    [pred.teamA, pred.teamB].filter(Boolean).forEach((team) => {
+      getTeamRoster(team).forEach((p) => {
+        if (!p?.Contributor) return;
+        const entry = ensureEntry(p.Contributor);
+        const alreadyHas = entry.matches.some(
+          (existing) => matchKey(existing.date, existing.location) === pKey
+        );
+        if (alreadyHas) return;
+
+        entry.matches.push({
+          date: pred.date,
+          location: pred.location,
+          time: pred.time,
+          rating: "",
+          matchResult: "Predicted",
+          winLoss: "",
+          goalContribution: 0,
+          assist: 0,
+          symbol: "",
+          manOfTheMatch: false,
+          isPredictedOnly: true,
+        });
+      });
     });
   });
 
@@ -351,7 +417,53 @@ export function buildAllContributors({ contributors, allLineups, matchStatsData 
     return a.name.localeCompare(b.name, "zh-Hant");
   });
 }
+export function clonePredictedToActualLineup(predictedLineup, existingActual = null) {
+  if (!predictedLineup) return null;
 
+  const mapTeam = (teamObj) => {
+    const formation = teamObj?.formation || "4-4-2";
+    const expectedCount = formation === "3-2-1" ? 7 : 11;
+    const rawPlayers = Array.isArray(teamObj?.players) ? teamObj.players : [];
+    const rawSubs = Array.isArray(teamObj?.subs) ? teamObj.subs : [];
+
+    const toActualPlayer = (p) => {
+      if (!p || !p.Contributor) return null;
+      return {
+        Contributor: p.Contributor,
+        picture: p.picture || "",
+        rating: p.rating ?? "",
+        goal: p.goal ?? 0,
+        assist: p.assist ?? 0,
+        error: p.error ?? 0,
+        ownGoal: p.ownGoal ?? 0,
+        leftFoot: p.leftFoot ?? 0,
+        rightFoot: p.rightFoot ?? 0,
+        head: p.head ?? 0,
+        other: p.other ?? 0,
+        manOfTheMatch: p.manOfTheMatch === true,
+        assistTo: p.assistTo ?? "",
+        assistToCount: p.assistToCount ?? 0,
+      };
+    };
+
+    const players = Array.from({ length: expectedCount }, (_, i) => toActualPlayer(rawPlayers[i]));
+    const subs = Array.from({ length: 4 }, (_, i) => toActualPlayer(rawSubs[i]));
+
+    return { formation, players, subs };
+  };
+
+  // Inside clonePredictedToActualLineup return object:
+return {
+  date: existingActual?.date || predictedLineup.date,
+  location: existingActual?.location || predictedLineup.location,
+  time: existingActual?.time || predictedLineup.time,
+  matchType: predictedLineup.matchType || existingActual?.matchType || "11v11",
+  matchResult: existingActual?.matchResult ?? "",
+  oneLessTeam: existingActual?.oneLessTeam || "",
+  teamA: mapTeam(predictedLineup.teamA),
+  teamB: mapTeam(predictedLineup.teamB),
+};
+}
 export function enrichLineupWithMotm(lineup, matchStatsData) {
   if (!lineup) return lineup;
   const enriched = JSON.parse(JSON.stringify(lineup));

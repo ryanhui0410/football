@@ -22,6 +22,7 @@ function SlotEditModal({
   pictureMap,
   onClose,
   onSaveSlot,
+  onRemovePlayer,
 }) {
   const ratingSectionRef = useRef(null);
 
@@ -430,35 +431,55 @@ function SlotEditModal({
           </>
         )}
 
-        <div style={{ display: "flex", gap: "10px", justifyContent: "flex-end" }}>
-          <button
-            onClick={onClose}
-            style={{
-              padding: "10px 16px",
-              background: "#e2e8f0",
-              border: "none",
-              borderRadius: "6px",
-              cursor: "pointer",
-              fontWeight: 600,
-            }}
-          >
-            Cancel
-          </button>
-          <button
-            onClick={onSaveSlot}
-            style={{
-              padding: "10px 16px",
-              background: "#3b82f6",
-              color: "#fff",
-              border: "none",
-              borderRadius: "6px",
-              cursor: "pointer",
-              fontWeight: 600,
-            }}
-          >
-            Save to Pitch
-          </button>
-        </div>
+        <div style={{ display: "flex", gap: "10px", justifyContent: "flex-end", flexWrap: "wrap" }}>
+    {slotToEdit.player && (
+      <button
+        type="button"
+        onClick={onRemovePlayer}
+        style={{
+          padding: "10px 16px",
+          background: "#fee2e2",
+          color: "#b91c1c",
+          border: "1px solid #fca5a5",
+          borderRadius: "6px",
+          cursor: "pointer",
+          fontWeight: 700,
+          marginRight: "auto",
+        }}
+      >
+        🗑️ Remove Player
+      </button>
+    )}
+    <button
+      type="button"
+      onClick={onClose}
+      style={{
+        padding: "10px 16px",
+        background: "#e2e8f0",
+        border: "none",
+        borderRadius: "6px",
+        cursor: "pointer",
+        fontWeight: 600,
+      }}
+    >
+      Cancel
+    </button>
+    <button
+      type="button"
+      onClick={onSaveSlot}
+      style={{
+        padding: "10px 16px",
+        background: "#3b82f6",
+        color: "#fff",
+        border: "none",
+        borderRadius: "6px",
+        cursor: "pointer",
+        fontWeight: 600,
+      }}
+    >
+      Save to Pitch
+    </button>
+  </div>
       </div>
     </div>
   );

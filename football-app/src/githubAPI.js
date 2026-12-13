@@ -227,4 +227,5 @@ export const FILES = {
   stats: "football-app/src/football_stats_2025_2026.json",
   lineups: "football-app/src/match_lineups.json",
   playerAttributes: "football-app/src/player_attributes.json",
+  predictedLineups: "football-app/src/predicted_lineups.json",
 };

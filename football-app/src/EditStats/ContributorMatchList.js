@@ -40,6 +40,16 @@ function ContributorMatchList({ contributor, onSelectMatch }) {
                 <div className="md-date">{match.date}</div>
                 <div className="md-location">📍 {match.location || "Unknown"}</div>
               </td>
+              <td className="md-td center" data-label="Match Result">
+      <span
+        style={{
+          fontWeight: 700,
+          color: match.isPredictedOnly ? "#7c3aed" : "#0f172a",
+        }}
+      >
+        {match.isPredictedOnly ? "Predicted" : match.matchResult || "—"}
+      </span>
+    </td>
               <td className="md-td center" data-label="Contributions">
                 {match.symbol ? (
                   <div className="md-symbols-wrapper">
@@ -106,7 +116,12 @@ function ContributorMatchList({ contributor, onSelectMatch }) {
                   {wlLetter && (
                     <span className={`fm-wl fm-wl-${wlLetter.toLowerCase()}`}>{wlLetter}</span>
                   )}
-                  <span className="fm-score">{match.matchResult || "—"}</span>
+                  <span
+  className="fm-score"
+  style={match.isPredictedOnly ? { color: "#7c3aed", fontWeight: 700 } : undefined}
+>
+  {match.isPredictedOnly ? "Predicted" : match.matchResult || "—"}
+</span>
                 </div>
                 <div className="fm-right">
                   {goals > 0 && (
