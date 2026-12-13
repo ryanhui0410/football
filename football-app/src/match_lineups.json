@@ -9219,5 +9219,70 @@
       ]
     },
     "oneLessTeam": "A"
+  },
+  {
+    "date": "12/24/2026",
+    "location": "黃竹坑",
+    "time": "10:45 AM",
+    "matchResult": "",
+    "matchType": "11v11",
+    "teamA": {
+      "formation": "4-4-2",
+      "players": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "subs": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "teamB": {
+      "formation": "4-4-2",
+      "players": [
+        {
+          "Contributor": "Pierre",
+          "rating": 6.8,
+          "goal": 0,
+          "assist": 0,
+          "leftFoot": 0,
+          "rightFoot": 0,
+          "head": 0,
+          "other": 0,
+          "ownGoal": 0,
+          "error": 0,
+          "manOfTheMatch": false,
+          "assistTo": "",
+          "assistToCount": 0
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "subs": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
   }
 ]
