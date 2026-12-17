@@ -17,8 +17,8 @@
       "rating": 71
     },
     {
-      "Contributor": "Xu",
-      "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Xu.jpeg",
+      "Contributor": "陳藍偉",
+      "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/陳藍偉.jpeg",
       "rating": 68
     },
     {
@@ -32,8 +32,8 @@
       "rating": 69
     },
     {
-      "Contributor": "陳藍偉",
-      "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/陳藍偉.jpeg",
+      "Contributor": "Xu",
+      "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Xu.jpeg",
       "rating": 68
     },
     {
@@ -57,5 +57,5 @@
       "rating": 70
     }
   ],
-  "updatedAt": "2026-12-17T13:44:00.550Z"
+  "updatedAt": "2026-12-17T13:44:34.675Z"
 }
