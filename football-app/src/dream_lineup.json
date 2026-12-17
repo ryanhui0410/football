@@ -42,9 +42,9 @@
       "rating": 72
     },
     {
-      "Contributor": "Bryan",
-      "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Bryan.jpeg",
-      "rating": 76
+      "Contributor": "Tony",
+      "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Tony.jpeg",
+      "rating": 71
     },
     {
       "Contributor": "杜威",
@@ -57,5 +57,5 @@
       "rating": 70
     }
   ],
-  "updatedAt": "2026-12-17T13:42:52.144Z"
+  "updatedAt": "2026-12-17T13:44:00.550Z"
 }
