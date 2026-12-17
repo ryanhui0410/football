@@ -2,60 +2,60 @@
   "formation": "4-2-3-1",
   "players": [
     {
-      "Contributor": "南韓門將",
-      "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/南韓門將.jpeg",
-      "rating": 79
+      "Contributor": "馬俊翔",
+      "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/馬俊翔.jpeg",
+      "rating": 60
     },
     {
-      "Contributor": "hong",
-      "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/hong.jpeg",
-      "rating": 83
+      "Contributor": "Woody",
+      "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Woody.jpeg",
+      "rating": 62
     },
     {
-      "Contributor": "Dan3",
-      "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Dan3.jpeg",
-      "rating": 79
+      "Contributor": "Thomas Tam",
+      "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Thomas%20Tam.jpeg",
+      "rating": 71
     },
     {
-      "Contributor": "R",
-      "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/R.jpeg",
-      "rating": 85
+      "Contributor": "Xu",
+      "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Xu.jpeg",
+      "rating": 68
     },
     {
-      "Contributor": "Jason",
-      "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Jason.jpeg",
-      "rating": 83
+      "Contributor": "任曉哲",
+      "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/任曉哲.jpeg",
+      "rating": 66
     },
     {
-      "Contributor": "港研1",
-      "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/港研1.jpeg",
-      "rating": 84
+      "Contributor": "Rex",
+      "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Rex.jpeg",
+      "rating": 69
     },
     {
-      "Contributor": "Thomas",
-      "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Thomas.jpeg",
-      "rating": 84
+      "Contributor": "陳藍偉",
+      "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/陳藍偉.jpeg",
+      "rating": 68
     },
     {
-      "Contributor": "Ryan",
-      "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Ryan.jpeg",
-      "rating": 87
+      "Contributor": "Coady",
+      "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Coady.jpeg",
+      "rating": 72
     },
     {
-      "Contributor": "Jeffrey",
-      "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Jeffrey.jpeg",
-      "rating": 84
+      "Contributor": "Bryan",
+      "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Bryan.jpeg",
+      "rating": 76
     },
     {
-      "Contributor": "子睿",
-      "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/子睿.jpeg",
-      "rating": 83
+      "Contributor": "杜威",
+      "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/杜威.jpeg",
+      "rating": 69
     },
     {
-      "Contributor": "Darren",
-      "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Darren.jpeg",
-      "rating": 88
+      "Contributor": "江良",
+      "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/江良.jpeg",
+      "rating": 70
     }
   ],
-  "updatedAt": "2026-12-17T13:29:32.333Z"
+  "updatedAt": "2026-12-17T13:42:52.144Z"
 }
