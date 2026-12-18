@@ -2353,6 +2353,8 @@
     "location": "香港仔",
     "time": "11:30 AM",
     "matchResult": "4-4",
+    "matchType": "11v11",
+    "oneLessTeam": "",
     "teamA": {
       "formation": "4-4-2",
       "players": [
@@ -2361,7 +2363,10 @@
           "Contributor": "QC",
           "rating": 5.8,
           "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/QC.jpeg",
-          "manOfTheMatch": false
+          "manOfTheMatch": false,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         },
         {
           "Contributor": "QC2",
@@ -2377,7 +2382,10 @@
           "other": 0,
           "manOfTheMatch": false,
           "assistTo": "",
-          "assistToCount": 0
+          "assistToCount": 0,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         },
         {
           "Contributor": "QC3",
@@ -2393,31 +2401,46 @@
           "other": 0,
           "manOfTheMatch": false,
           "assistTo": "",
-          "assistToCount": 0
+          "assistToCount": 0,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         },
         {
           "Contributor": "KK",
           "rating": 5.7,
           "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/KK.jpeg",
-          "manOfTheMatch": false
+          "manOfTheMatch": false,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         },
         {
           "Contributor": "Alex",
           "rating": 6.7,
           "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Alex.jpeg",
-          "manOfTheMatch": false
+          "manOfTheMatch": false,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         },
         {
           "Contributor": "Chun",
           "rating": 6.6,
           "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Chun.jpeg",
-          "manOfTheMatch": false
+          "manOfTheMatch": false,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         },
         {
           "Contributor": "Raymond",
           "rating": 6.9,
           "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Raymond.jpeg",
-          "manOfTheMatch": false
+          "manOfTheMatch": false,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         },
         {
           "Contributor": "Derek",
@@ -2425,7 +2448,7 @@
           "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Derek.jpeg",
           "isMotm": false,
           "goals": 0,
-          "assists": 0,
+          "assists": 1,
           "goal": 0,
           "assist": 1,
           "error": 0,
@@ -2461,8 +2484,8 @@
           "Contributor": "Darren",
           "rating": 9.8,
           "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Darren.jpeg",
-          "manOfTheMatch": false,
-          "isMotm": false,
+          "manOfTheMatch": true,
+          "isMotm": true,
           "goals": 1,
           "assists": 3,
           "goal": 1,
@@ -2491,7 +2514,10 @@
           "Contributor": "Steve",
           "rating": 6.6,
           "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Steve.jpeg",
-          "manOfTheMatch": false
+          "manOfTheMatch": false,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         },
         {
           "Contributor": "Jackson",
@@ -2516,13 +2542,19 @@
           "Contributor": "Lu",
           "rating": 7.3,
           "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Lu.jpeg",
-          "manOfTheMatch": false
+          "manOfTheMatch": false,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         },
         {
           "Contributor": "Nick",
           "rating": 6.7,
           "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Nick.jpeg",
-          "manOfTheMatch": false
+          "manOfTheMatch": false,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         },
         {
           "Contributor": "大嚿",
@@ -2547,7 +2579,10 @@
           "Contributor": "Barry",
           "rating": 6.6,
           "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Barry.jpeg",
-          "manOfTheMatch": false
+          "manOfTheMatch": false,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         },
         {
           "Contributor": "R",
@@ -2555,7 +2590,7 @@
           "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/R.jpeg",
           "isMotm": false,
           "goals": 0,
-          "assists": 0,
+          "assists": 1,
           "goal": 0,
           "assist": 1,
           "error": 0,
@@ -2591,7 +2626,10 @@
           "Contributor": "Hong1",
           "rating": 7,
           "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Hong1.jpeg",
-          "manOfTheMatch": false
+          "manOfTheMatch": false,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         },
         {
           "Contributor": "局長",
@@ -2616,7 +2654,10 @@
           "Contributor": "Jacob",
           "rating": 6,
           "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Jacob.jpeg",
-          "manOfTheMatch": false
+          "manOfTheMatch": false,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         }
       ],
       "subs": [
@@ -2634,7 +2675,10 @@
           "other": 0,
           "manOfTheMatch": false,
           "assistTo": "",
-          "assistToCount": 0
+          "assistToCount": 0,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         },
         {
           "Contributor": "Ching",
@@ -2650,7 +2694,10 @@
           "other": 0,
           "manOfTheMatch": false,
           "assistTo": "",
-          "assistToCount": 0
+          "assistToCount": 0,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         },
         {
           "Contributor": "高佬 Jason",
