@@ -7002,6 +7002,8 @@
     "location": "傑志",
     "time": "10:30 AM",
     "matchResult": "8-6",
+    "matchType": "11v11",
+    "oneLessTeam": "",
     "teamA": {
       "formation": "4-4-2",
       "players": [
@@ -7298,7 +7300,7 @@
         },
         {
           "Contributor": "Alex",
-          "rating": 8.1,
+          "rating": 8.3,
           "goal": 1,
           "assist": 1,
           "leftFoot": 0,
@@ -7311,7 +7313,7 @@
           "assistTo": "",
           "assistToCount": 0,
           "isMotm": false,
-          "goals": 0,
+          "goals": 1,
           "assists": 1,
           "picture": ""
         },
