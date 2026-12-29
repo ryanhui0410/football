@@ -8544,6 +8544,8 @@
     "location": "廣福球場",
     "time": "11:30 AM",
     "matchResult": "7-4",
+    "matchType": "11v11",
+    "oneLessTeam": "A",
     "teamA": {
       "formation": "3-2-1",
       "players": [
@@ -8624,7 +8626,7 @@
         },
         {
           "Contributor": "譚博睿",
-          "rating": 6.2,
+          "rating": 6,
           "goal": 0,
           "assist": 0,
           "leftFoot": 0,
@@ -8825,8 +8827,7 @@
         null,
         null
       ]
-    },
-    "oneLessTeam": "A"
+    }
   },
   {
     "date": "12/20/2026",
