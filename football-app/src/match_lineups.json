@@ -1011,6 +1011,8 @@
     "location": "黃竹坑",
     "time": "11:30 AM",
     "matchResult": "6-0",
+    "matchType": "11v11",
+    "oneLessTeam": "",
     "teamA": {
       "formation": "4-4-2",
       "players": [
@@ -1136,11 +1138,11 @@
       "subs": [
         {
           "Contributor": "Derek",
-          "rating": 9.1,
+          "rating": 8.7,
           "picture": "/images/Derek.jpeg",
           "isMotm": false,
-          "goals": 1,
-          "assists": 1,
+          "goals": 0,
+          "assists": 2,
           "goal": 0,
           "assist": 2,
           "error": 0,
