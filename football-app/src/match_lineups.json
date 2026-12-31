@@ -1018,9 +1018,22 @@
       "players": [
         {
           "Contributor": "QC",
-          "rating": 7.5,
+          "rating": 7.3,
           "picture": "/images/QC.jpeg",
-          "manOfTheMatch": false
+          "manOfTheMatch": false,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0,
+          "goal": 0,
+          "assist": 0,
+          "error": 0,
+          "ownGoal": 0,
+          "leftFoot": 0,
+          "rightFoot": 0,
+          "head": 0,
+          "other": 0,
+          "assistTo": "",
+          "assistToCount": 0
         },
         {
           "Contributor": "大嚿",
@@ -1049,7 +1062,7 @@
         },
         {
           "Contributor": "Nick",
-          "rating": 7.3,
+          "rating": 7.5,
           "picture": "/Nick.jpeg",
           "manOfTheMatch": false,
           "isMotm": false,
