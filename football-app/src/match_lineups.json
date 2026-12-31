@@ -1080,11 +1080,11 @@
         },
         {
           "Contributor": "Hong1",
-          "rating": 9.1,
+          "rating": 9,
           "picture": "/Hong1.jpeg",
           "isMotm": false,
           "goals": 1,
-          "assists": 0,
+          "assists": 1,
           "goal": 1,
           "assist": 1,
           "error": 0,
