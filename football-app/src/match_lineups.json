@@ -5128,6 +5128,8 @@
     "location": "馬仔坑",
     "time": "10:45 AM",
     "matchResult": "9-2",
+    "matchType": "11v11",
+    "oneLessTeam": "",
     "teamA": {
       "formation": "4-4-2",
       "players": [
@@ -5145,7 +5147,10 @@
           "other": 0,
           "manOfTheMatch": false,
           "assistTo": "",
-          "assistToCount": 0
+          "assistToCount": 0,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         },
         {
           "Contributor": "Jacky_Barry",
@@ -5161,7 +5166,10 @@
           "other": 0,
           "manOfTheMatch": false,
           "assistTo": "",
-          "assistToCount": 0
+          "assistToCount": 0,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         },
         {
           "Contributor": "Nick",
@@ -5176,7 +5184,10 @@
           "error": 0,
           "manOfTheMatch": false,
           "assistTo": "",
-          "assistToCount": 0
+          "assistToCount": 0,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         },
         {
           "Contributor": "Dan3",
@@ -5192,7 +5203,10 @@
           "other": 0,
           "manOfTheMatch": false,
           "assistTo": "",
-          "assistToCount": 0
+          "assistToCount": 0,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         },
         {
           "Contributor": "QC",
@@ -5207,7 +5221,10 @@
           "error": 0,
           "manOfTheMatch": false,
           "assistTo": "",
-          "assistToCount": 0
+          "assistToCount": 0,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         },
         {
           "Contributor": "Daniel",
@@ -5222,7 +5239,10 @@
           "error": 0,
           "manOfTheMatch": false,
           "assistTo": "",
-          "assistToCount": 0
+          "assistToCount": 0,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         },
         {
           "Contributor": "hong",
@@ -5237,7 +5257,10 @@
           "error": 0,
           "manOfTheMatch": false,
           "assistTo": "",
-          "assistToCount": 0
+          "assistToCount": 0,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         },
         {
           "Contributor": "R",
@@ -5252,11 +5275,14 @@
           "error": 0,
           "manOfTheMatch": false,
           "assistTo": "",
-          "assistToCount": 0
+          "assistToCount": 0,
+          "isMotm": false,
+          "goals": 1,
+          "assists": 1
         },
         {
-          "Contributor": "Derek",
-          "rating": 6.9,
+          "Contributor": "前鋒Wilson",
+          "rating": 6.5,
           "goal": 0,
           "assist": 0,
           "leftFoot": 0,
@@ -5267,7 +5293,10 @@
           "error": 0,
           "manOfTheMatch": false,
           "assistTo": "",
-          "assistToCount": 0
+          "assistToCount": 0,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         },
         {
           "Contributor": "Ryan",
@@ -5285,7 +5314,7 @@
           "assistToCount": 0,
           "isMotm": false,
           "goals": 3,
-          "assists": 1,
+          "assists": 0,
           "picture": ""
         },
         {
@@ -5303,15 +5332,15 @@
           "assistTo": "Ryan",
           "assistToCount": 2,
           "isMotm": true,
-          "goals": 2,
+          "goals": 3,
           "assists": 2,
           "picture": ""
         }
       ],
       "subs": [
         {
-          "Contributor": "前鋒Wilson",
-          "rating": 6.5,
+          "Contributor": "Derek",
+          "rating": 6.9,
           "goal": 0,
           "assist": 0,
           "leftFoot": 0,
@@ -5322,7 +5351,10 @@
           "error": 0,
           "manOfTheMatch": false,
           "assistTo": "",
-          "assistToCount": 0
+          "assistToCount": 0,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         },
         {
           "Contributor": "局長",
@@ -5337,7 +5369,10 @@
           "error": 0,
           "manOfTheMatch": false,
           "assistTo": "",
-          "assistToCount": 0
+          "assistToCount": 0,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         },
         null,
         null
@@ -5359,7 +5394,10 @@
           "error": 2,
           "manOfTheMatch": false,
           "assistTo": "",
-          "assistToCount": 0
+          "assistToCount": 0,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         },
         {
           "Contributor": "Barry",
@@ -5374,7 +5412,10 @@
           "error": 1,
           "manOfTheMatch": false,
           "assistTo": "",
-          "assistToCount": 0
+          "assistToCount": 0,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         },
         {
           "Contributor": "KK1",
@@ -5389,7 +5430,10 @@
           "error": 0,
           "manOfTheMatch": false,
           "assistTo": "",
-          "assistToCount": 0
+          "assistToCount": 0,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         },
         {
           "Contributor": "Ken5",
@@ -5404,7 +5448,10 @@
           "error": 0,
           "manOfTheMatch": false,
           "assistTo": "",
-          "assistToCount": 0
+          "assistToCount": 0,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         },
         {
           "Contributor": "S Joe",
@@ -5419,7 +5466,10 @@
           "error": 1,
           "manOfTheMatch": false,
           "assistTo": "",
-          "assistToCount": 0
+          "assistToCount": 0,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         },
         {
           "Contributor": "QC1",
@@ -5434,7 +5484,10 @@
           "error": 0,
           "manOfTheMatch": false,
           "assistTo": "",
-          "assistToCount": 0
+          "assistToCount": 0,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         },
         {
           "Contributor": "大嚿",
@@ -5449,7 +5502,10 @@
           "error": 0,
           "manOfTheMatch": false,
           "assistTo": "",
-          "assistToCount": 0
+          "assistToCount": 0,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         },
         {
           "Contributor": "Alex",
@@ -5464,7 +5520,10 @@
           "error": 0,
           "manOfTheMatch": false,
           "assistTo": "",
-          "assistToCount": 0
+          "assistToCount": 0,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         },
         {
           "Contributor": "Ken6",
@@ -5480,7 +5539,10 @@
           "other": 0,
           "manOfTheMatch": false,
           "assistTo": "",
-          "assistToCount": 0
+          "assistToCount": 0,
+          "isMotm": false,
+          "goals": 1,
+          "assists": 0
         },
         {
           "Contributor": "Andy",
@@ -5496,7 +5558,10 @@
           "other": 0,
           "manOfTheMatch": false,
           "assistTo": "",
-          "assistToCount": 0
+          "assistToCount": 0,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         },
         {
           "Contributor": "Jacob",
@@ -5511,7 +5576,10 @@
           "error": 0,
           "manOfTheMatch": false,
           "assistTo": "",
-          "assistToCount": 0
+          "assistToCount": 0,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         }
       ],
       "subs": [
@@ -5548,7 +5616,10 @@
           "other": 0,
           "manOfTheMatch": false,
           "assistTo": "",
-          "assistToCount": 0
+          "assistToCount": 0,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         },
         null,
         null
