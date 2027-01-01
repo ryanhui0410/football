@@ -239,7 +239,12 @@
         }
       ],
       "subs": [
-        null,
+        {
+          "Contributor": "Eugene",
+          "position": "SUB",
+          "slotIndex": 0,
+          "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Eugene.jpeg"
+        },
         null,
         null,
         null
@@ -249,10 +254,10 @@
       "formation": "4-4-2",
       "players": [
         {
-          "Contributor": "Eugene",
+          "Contributor": "QC",
           "position": "GK",
           "slotIndex": 0,
-          "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Eugene.jpeg"
+          "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/QC.jpeg"
         },
         {
           "Contributor": "Hong1",
@@ -261,22 +266,22 @@
           "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Hong1.jpeg"
         },
         {
-          "Contributor": "大嚿",
-          "position": "CB",
-          "slotIndex": 2,
-          "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/大嚿.jpeg"
-        },
-        {
           "Contributor": "阿榮",
           "position": "CB",
-          "slotIndex": 3,
+          "slotIndex": 2,
           "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/阿榮.jpeg"
         },
         {
-          "Contributor": "QC",
+          "Contributor": "Ken5",
+          "position": "CB",
+          "slotIndex": 3,
+          "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Ken5.jpeg"
+        },
+        {
+          "Contributor": "大嚿",
           "position": "RB",
           "slotIndex": 4,
-          "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/QC.jpeg"
+          "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/大嚿.jpeg"
         },
         {
           "Contributor": "Chris",
@@ -316,7 +321,12 @@
         }
       ],
       "subs": [
-        null,
+        {
+          "Contributor": "Ken6",
+          "position": "SUB",
+          "slotIndex": 0,
+          "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Ken6.jpeg"
+        },
         null,
         null,
         null
