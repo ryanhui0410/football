@@ -9449,14 +9449,14 @@
       "formation": "4-4-2",
       "players": [
         {
-          "Contributor": "KK1",
-          "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/KK1.jpeg",
-          "rating": 6.4,
-          "goal": 0,
+          "Contributor": "Barry",
+          "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Barry.jpeg",
+          "rating": 7.4,
+          "goal": 1,
           "assist": 0,
           "error": 0,
           "ownGoal": 0,
-          "leftFoot": 0,
+          "leftFoot": 1,
           "rightFoot": 0,
           "head": 0,
           "other": 0,
@@ -9464,7 +9464,7 @@
           "assistTo": "",
           "assistToCount": 0,
           "isMotm": false,
-          "goals": 0,
+          "goals": 1,
           "assists": 0
         },
         {
@@ -9487,25 +9487,6 @@
           "assists": 0
         },
         {
-          "Contributor": "Ken",
-          "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Ken.jpeg",
-          "rating": 6.7,
-          "goal": 0,
-          "assist": 0,
-          "error": 0,
-          "ownGoal": 0,
-          "leftFoot": 0,
-          "rightFoot": 0,
-          "head": 0,
-          "other": 0,
-          "manOfTheMatch": false,
-          "assistTo": "",
-          "assistToCount": 0,
-          "isMotm": false,
-          "goals": 0,
-          "assists": 0
-        },
-        {
           "Contributor": "Andy",
           "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Andy.jpeg",
           "rating": 7.1,
@@ -9525,9 +9506,9 @@
           "assists": 0
         },
         {
-          "Contributor": "KK",
-          "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/KK.jpeg",
-          "rating": 6.1,
+          "Contributor": "Ken",
+          "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Ken.jpeg",
+          "rating": 6.7,
           "goal": 0,
           "assist": 0,
           "error": 0,
@@ -9544,14 +9525,14 @@
           "assists": 0
         },
         {
-          "Contributor": "Barry",
-          "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Barry.jpeg",
-          "rating": 7.4,
-          "goal": 1,
+          "Contributor": "KK1",
+          "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/KK1.jpeg",
+          "rating": 6.4,
+          "goal": 0,
           "assist": 0,
           "error": 0,
           "ownGoal": 0,
-          "leftFoot": 1,
+          "leftFoot": 0,
           "rightFoot": 0,
           "head": 0,
           "other": 0,
@@ -9559,8 +9540,27 @@
           "assistTo": "",
           "assistToCount": 0,
           "isMotm": false,
-          "goals": 1,
+          "goals": 0,
           "assists": 0
+        },
+        {
+          "Contributor": "Ken8",
+          "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Ken8.jpeg",
+          "rating": 7.8,
+          "goal": 0,
+          "assist": 1,
+          "error": 0,
+          "ownGoal": 0,
+          "leftFoot": 0,
+          "rightFoot": 0,
+          "head": 0,
+          "other": 0,
+          "manOfTheMatch": false,
+          "assistTo": "",
+          "assistToCount": 0,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 1
         },
         {
           "Contributor": "Ken7",
@@ -9579,7 +9579,7 @@
           "assistToCount": 0,
           "isMotm": false,
           "goals": 0,
-          "assists": 0
+          "assists": 2
         },
         {
           "Contributor": "Warren",
@@ -9660,11 +9660,11 @@
       ],
       "subs": [
         {
-          "Contributor": "Ken8",
-          "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Ken8.jpeg",
-          "rating": 7.8,
+          "Contributor": "KK",
+          "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/KK.jpeg",
+          "rating": 6.1,
           "goal": 0,
-          "assist": 1,
+          "assist": 0,
           "error": 0,
           "ownGoal": 0,
           "leftFoot": 0,
@@ -9673,7 +9673,10 @@
           "other": 0,
           "manOfTheMatch": false,
           "assistTo": "",
-          "assistToCount": 0
+          "assistToCount": 0,
+          "isMotm": false,
+          "goals": 0,
+          "assists": 0
         },
         null,
         null,
