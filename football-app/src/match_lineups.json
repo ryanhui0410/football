@@ -9632,7 +9632,7 @@
           "rightFoot": 4,
           "head": 0,
           "other": 0,
-          "manOfTheMatch": false,
+          "manOfTheMatch": true,
           "assistTo": "",
           "assistToCount": 0,
           "isMotm": false,
