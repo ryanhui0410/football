@@ -240,17 +240,12 @@
       ],
       "subs": [
         {
-          "Contributor": "Eugene",
-          "position": "SUB",
-          "slotIndex": 0,
-          "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Eugene.jpeg"
-        },
-        {
           "Contributor": "Andy",
           "position": "SUB",
-          "slotIndex": 1,
+          "slotIndex": 0,
           "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Andy.jpeg"
         },
+        null,
         null,
         null
       ]
@@ -332,7 +327,12 @@
           "slotIndex": 0,
           "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Ken6.jpeg"
         },
-        null,
+        {
+          "Contributor": "Eugene",
+          "position": "SUB",
+          "slotIndex": 1,
+          "picture": "https://raw.githubusercontent.com/ryanhui0410/football/main/football-app/public/images/Eugene.jpeg"
+        },
         null,
         null
       ]
